@@ -1,0 +1,10 @@
+{
+  "name": "Happy mart",
+  "description": "B2B Wholesale Ordering & Inventory Operations Hub for wholesale retail distribution.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

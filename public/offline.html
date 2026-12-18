@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B6E4F" />
+    <title>You are offline — Happy Mart</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --primary: #0B6E4F;
+        --primary-container: #E8F4EB;
+        --surface: #FFFFFF;
+        --surface-low: #F7FEF8;
+        --on-surface: #161D1A;
+        --on-surface-variant: #414845;
+        --outline: #DDE4DF;
+        --accent: #F28C28;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: var(--surface-low);
+        color: var(--on-surface);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--outline);
+        border-radius: 20px;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(11, 110, 79, 0.08);
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #FFEDEA;
+        color: #BA1A1A;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--on-surface-variant);
+      }
+      .note {
+        background: var(--surface-low);
+        border: 1px solid var(--outline);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        color: var(--on-surface-variant);
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      button {
+        width: 100%;
+        min-height: 46px;
+        border: none;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:active {
+        transform: scale(0.99);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <div class="logo" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M7 12L18 6L29 12V24L18 30L7 24V12Z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M7 12L18 18M18 18L29 12M18 18V30" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="27" cy="9" r="4" fill="#F28C28" />
+        </svg>
+      </div>
+      <div class="pill">Offline Mode</div>
+      <h1>You are offline</h1>
+      <p>
+        Happy Mart cannot reach the internet right now. Saving orders, stock updates, and Google Sheets sync are disabled until you reconnect.
+      </p>
+      <div class="note">
+        <strong>Privacy protection:</strong> Private business data is never cached on this device while offline.
+      </div>
+      <button type="button" onclick="window.location.reload()">Try Reconnecting</button>
+    </main>
+  </body>
+</html>

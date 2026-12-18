@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalogue — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5945bbba4fbaa1fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6E4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F4EB',
+        'on-primary-container': '#002115',
+        'accent': '#F28C28',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7FEF8',
+        'surface-container': '#ECF2ED',
+        'surface-container-high': '#DDE4DF',
+        'on-surface': '#161D1A',
+        'on-surface-variant': '#414845',
+        'outline': '#727974',
+        'outline-variant': '#DDE4DF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#914D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface relative">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M7 12L18 6L29 12V24L18 30L7 24V12Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M7 12L18 18M18 18L29 12M18 18V30" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+            <circle cx="27" cy="9" r="4" fill="#F28C28"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Happy Mart</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Wholesale Hub</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+          Service
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Stock alerts" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-28 flex flex-col gap-gutter-md">
+
+      <!-- Page Title & Count -->
+      <div class="flex items-baseline justify-between gap-2">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+          Product Catalogue
+        </h1>
+        <span id="sku-count" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">
+          4 SKUs
+        </span>
+      </div>
+
+      <!-- Search Input -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+        <span class="sr-only">Search Catalogue</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span>
+          <input id="catalogue-search" type="search" oninput="filterProducts()" placeholder="Search rice, oil, dal, SKU..." class="w-full rounded-md border border-outline-variant bg-surface-container-low pl-11 pr-4 py-3 font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </label>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Product Categories">
+        <button type="button" onclick="setCategory(&#39;all&#39;, this)" class="cat-chip shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">All Items</span>
+        </button>
+        <button type="button" onclick="setCategory(&#39;staples&#39;, this)" class="cat-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-primary-container">
+          <span data-design-text-token="label-md">Staples &amp; Grains</span>
+        </button>
+        <button type="button" onclick="setCategory(&#39;oils&#39;, this)" class="cat-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-primary-container">
+          <span data-design-text-token="label-md">Cooking Oils</span>
+        </button>
+        <button type="button" onclick="setCategory(&#39;household&#39;, this)" class="cat-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-primary-container">
+          <span data-design-text-token="label-md">Household</span>
+        </button>
+      </div>
+
+      <!-- Product List -->
+      <section class="flex flex-col gap-3" id="product-list">
+
+        <!-- Product 1: Basmati Rice -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="staples" data-name="India Gate Basmati Rice 25kg HM-RIC-025" class="product-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgeJrM-jS4YAuhJrpYyg5j6ZCSJMHSDc9D2d23oAB-FXfvrQCBhi_Yz38regFa1tyOD8ZMamjOQVy9l-Dl8LXPmBcQYdtjEKAU3ZBfQAZUIKRuXFcMzi4ltpw9Ej7Id1j3aqOEcuMi-ri5f9Hrfer0_7xTP3fnFXfEuqkbeyCdVCzky638LnJfWuhAHHILxtHnPrxPbiGDUB_OuTDdZn33HL3_drbB6Dap5OG3GwOy_KrewlJMIe2COwpF" alt="India Gate Basmati Rice 25kg Sack" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0 bg-surface-container-low" data-stitch-original-src="c507e40842646fac===../../images/prod_basmati_rice.jpg">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">India Gate Basmati Rice</h2>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  In Stock
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">25 kg Sack • MOQ: 2 Sacks</p>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">SKU: HM-RIC-025</p>
+            </div>
+          </div>
+
+          <footer class="pt-2.5 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹2,450</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">64 sacks available</span>
+            </div>
+            <button type="button" onclick="addCase(this, 2450)" class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add to Order</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Product 2: Cooking Oil -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="oils" data-name="Fortune Sunlite Sunflower Oil 15L Tin HM-OIL-150" class="product-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuBLIEeMig90KOvs6QZjxHt1Pwu65XkP4760qgqtauIGUeS6-yRHegyPDkkBDRjwQfiX-qIk_gg5mN08VCbWVinZ7svAraIE5jLbYEleFKBN6KPYuOq6V8H246Yv5ywqwI8ooiaBbtZGq5Kz0AonLnFv5EgkrrSC2nQeKYVCc9xzvBf15fgj50UZnQ51mRu2OINqOK7xdjdhSIFiPI0obu4GkF9197xR4uJZx36_DjudaJkjW4oxj2c8s" alt="Fortune Sunlite Sunflower Oil 15L Tin" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0 bg-surface-container-low" data-stitch-original-src="e131af0b8232558e===../../images/prod_cooking_oil.jpg">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Sunlite Sunflower Oil</h2>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  In Stock
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">15 L Tin • MOQ: 4 Tins</p>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">SKU: HM-OIL-150</p>
+            </div>
+          </div>
+
+          <footer class="pt-2.5 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹2,180</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">38 tins available</span>
+            </div>
+            <button type="button" onclick="addCase(this, 2180)" class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add to Order</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Product 3: Toor Dal (Low Stock) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="staples" data-name="Unpolished Toor Dal 30kg Sack HM-DAL-030" class="product-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrABhOWWATk_u6qiTE5giUKZUrnwPRuckWka6E87a-8uajls_5kFXf1p5zpM1pzrvbuwkE9z5LYgpMmMXAcEoZW6wgsnMAaXI3acr53Jvb-555LapDxwRLBEsxEGHd1VDkc7knm2O0IkKtnVDzjCrFq0wqUv_HLiIJIb7U6vbwoKtBInG_cl8-gkyn3nfU956nwTkoJWFTFqFOl-g0ZYKULgvhYL5gnN23qBoCFgH6yiqr6xQEQG" alt="Unpolished Toor Dal 30kg Sack" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0 bg-surface-container-low" data-stitch-original-src="2f6e92d272575869===../../images/prod_toor_dal.jpg">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Unpolished Toor Dal</h2>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
+                  Low Stock
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">30 kg Sack • MOQ: 2 Sacks</p>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">SKU: HM-DAL-030</p>
+            </div>
+          </div>
+
+          <footer class="pt-2.5 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹4,320</span>
+              <span class="font-label text-label-sm text-warning tabular-nums" data-design-text-token="label-sm">Only 7 sacks left</span>
+            </div>
+            <button type="button" onclick="addCase(this, 4320)" class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add to Order</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Product 4: Laundry Detergent Bulk -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="household" data-name="SparkClean Detergent Bulk Carton 4x5kg HM-CLN-020" class="product-card bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF1IVjw6s8keRHXYRjASSJp_zPfHUEG5VTXVvsR-GlSeOMJqLuhupJRSK5hmi9ua6f0WyBiZm-S93QAlPIOi_POEdxmh6ULO4ApLlZF_MhVrA1nQ7fyLRUaA7lLPSx8U2vUrPEl0u55iyBreIQcmcsfGw5WiAfRXYJmemzGGz3mPsJNqG4D2ISDt05raOcd02cVzOpGQ_b1k224q7VynsOFz9dPnjbZcLFwwD8GsDWWej4KwqoHZ702-DTXCE" alt="SparkClean Detergent Bulk Carton" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0 bg-surface-container-low" data-stitch-original-src="8a76458bc53db76a===../../images/prod_detergent_pack.jpg">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">SparkClean Detergent Case</h2>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+                  In Stock
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">4 x 5 kg Carton • MOQ: 3 Cases</p>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">SKU: HM-CLN-020</p>
+            </div>
+          </div>
+
+          <footer class="pt-2.5 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹1,680</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">52 cases available</span>
+            </div>
+            <button type="button" onclick="addCase(this, 1680)" class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-md font-label text-label-md transition-colors duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add to Order</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Floating Draft Order Pill (visible when items added) -->
+    <div id="draft-bar" hidden class="fixed bottom-20 left-0 right-0 max-w-md mx-auto px-page-margin z-20">
+      <a href="../new-order/NewOrder.html" class="flex items-center justify-between bg-accent text-on-accent px-4 py-3 rounded-lg shadow-md">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="draft-summary" class="font-label text-label-md tabular-nums" data-design-text-token="label-md">1 item • ₹2,450</span>
+        </div>
+        <span class="font-label text-label-md flex items-center gap-1" data-design-text-token="label-md">
+          Review Order
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant px-2 py-2 shadow-lg">
+      <div class="grid grid-cols-4 gap-1">
+        <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+
+        <a href="ProductCatalogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-primary" aria-current="page">
+          <span class="px-3.5 py-1 rounded-full bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Products</span>
+        </a>
+
+        <a href="../new-order/NewOrder.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+        </a>
+
+        <a href="#more" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface">
+          <span class="px-3.5 py-1 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_horiz</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let activeCat = 'all';
+    let draftCount = 0;
+    let draftTotal = 0;
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(el => {
+        el.className = 'cat-chip shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-primary-container';
+      });
+      btn.className = 'cat-chip shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const q = document.getElementById('catalogue-search').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.product-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchCat = activeCat === 'all' || card.dataset.category === activeCat;
+        const matchSearch = !q || card.dataset.name.toLowerCase().includes(q);
+        if (matchCat && matchSearch) {
+          card.removeAttribute('hidden');
+          visible++;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+      document.getElementById('sku-count').textContent = visible + (visible === 1 ? ' SKU' : ' SKUs');
+    }
+
+    function addCase(btn, price) {
+      draftCount += 1;
+      draftTotal += price;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span data-design-text-token="label-md">Added</span>';
+      document.getElementById('draft-bar').removeAttribute('hidden');
+      document.getElementById('draft-summary').textContent =
+        draftCount + (draftCount === 1 ? ' item' : ' items') + ' • ₹' + draftTotal.toLocaleString('en-IN');
+    }
+  </script>
+
+
+</body></html>

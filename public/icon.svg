@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0B6E4F" />
+  <g transform="translate(86, 86) scale(9.4444)" fill="none">
+    <path
+      d="M7 12L18 6L29 12V24L18 30L7 24V12Z"
+      stroke="#FFFFFF"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M7 12L18 18M18 18L29 12M18 18V30"
+      stroke="#FFFFFF"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <circle cx="27" cy="9" r="4" fill="#F28C28" />
+  </g>
+</svg>

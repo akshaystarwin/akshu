@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Order — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5945bbba4fbaa1fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6E4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F4EB',
+        'on-primary-container': '#002115',
+        'accent': '#F28C28',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7FEF8',
+        'surface-container': '#ECF2ED',
+        'surface-container-high': '#DDE4DF',
+        'on-surface': '#161D1A',
+        'on-surface-variant': '#414845',
+        'outline': '#727974',
+        'outline-variant': '#DDE4DF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#914D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface relative">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../home/Home.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">New Order</h1>
+          <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Draft #HM-8493</span>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
+        Service Entry
+      </span>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-32 flex flex-col gap-section">
+
+      <!-- Business Client Selection -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Business Client</h2>
+          <button type="button" class="font-label text-label-md text-primary" data-design-text-token="label-md">Change</button>
+        </div>
+
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sri Lakshmi Supermart</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">100 Feet Rd, Indiranagar • Credit: ₹2,50,000</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-[22px] shrink-0" aria-hidden="true">storefront</span>
+        </div>
+      </section>
+
+      <!-- Order Line Items -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Order Items (2)</h2>
+          <a href="../product-catalogue/ProductCatalogue.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            Add SKU
+          </a>
+        </div>
+
+        <!-- Line Item 1 -->
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">India Gate Basmati Rice</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">25 kg Sack • ₹2,450 / sack</p>
+            </div>
+            <span id="line1-total" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹14,700</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">MOQ: 2 Sacks</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateQty(1, -1)" aria-label="Decrease rice quantity" class="w-9 h-9 rounded-md bg-surface-container text-on-surface flex items-center justify-center font-label text-label-lg hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-1" class="w-8 text-center font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">6</span>
+              <button type="button" onclick="updateQty(1, 1)" aria-label="Increase rice quantity" class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-lg hover:bg-primary hover:text-on-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Line Item 2 -->
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sunlite Sunflower Oil</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">15 L Tin • ₹2,180 / tin</p>
+            </div>
+            <span id="line2-total" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹17,440</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">MOQ: 4 Tins</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateQty(2, -1)" aria-label="Decrease oil quantity" class="w-9 h-9 rounded-md bg-surface-container text-on-surface flex items-center justify-center font-label text-label-lg hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-2" class="w-8 text-center font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">8</span>
+              <button type="button" onclick="updateQty(2, 1)" aria-label="Increase oil quantity" class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-lg hover:bg-primary hover:text-on-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Dispatch & Payment Details -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dispatch &amp; Terms</h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-surface border border-outline-variant rounded-lg p-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dispatch Date</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">18 Dec, Morning</span>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Payment Terms</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Credit • Net 15</span>
+          </div>
+        </div>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Client PO Reference</span>
+          <input type="text" value="PO-SLM-2026-114" class="w-full rounded-md border border-outline-variant bg-surface px-4 py-3 font-body text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </section>
+
+      <!-- Order Summary Breakdown -->
+      <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal (14 units)</span>
+          <span id="subtotal-val" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹32,140</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">GST (5%)</span>
+          <span id="gst-val" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹1,607</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total Payable</span>
+          <span id="grand-total" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹33,747</span>
+        </div>
+      </section>
+
+      <!-- Confirmation Banner -->
+      <div id="order-confirmed" hidden class="bg-primary-container text-on-primary-container rounded-lg p-gutter-md flex items-center gap-3">
+        <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md" data-design-text-token="title-md">Order #HM-8493 Placed</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Sent to warehouse dispatch queue.</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant px-page-margin py-3 shadow-lg flex items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total (incl. GST)</span>
+        <span id="footer-total" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹33,747</span>
+      </div>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="placeOrder()" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-3.5 rounded-md font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-95">
+        <span data-design-text-token="label-lg">Place Bulk Order</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      1: { qty: 6, min: 2, price: 2450 },
+      2: { qty: 8, min: 4, price: 2180 }
+    };
+
+    function updateQty(id, delta) {
+      const item = state[id];
+      const next = item.qty + delta;
+      if (next < item.min) return;
+      item.qty = next;
+      document.getElementById('qty-' + id).textContent = item.qty;
+      document.getElementById('line' + id + '-total').textContent = '₹' + (item.qty * item.price).toLocaleString('en-IN');
+
+      const subtotal = state[1].qty * state[1].price + state[2].qty * state[2].price;
+      const gst = Math.round(subtotal * 0.05);
+      const total = subtotal + gst;
+
+      document.getElementById('subtotal-val').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('gst-val').textContent = '₹' + gst.toLocaleString('en-IN');
+      document.getElementById('grand-total').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('footer-total').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    function placeOrder() {
+      document.getElementById('order-confirmed').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

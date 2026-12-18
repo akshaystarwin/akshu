@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns Approval — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5945bbba4fbaa1fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6E4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F4EB',
+        'on-primary-container': '#002115',
+        'accent': '#F28C28',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7FEF8',
+        'surface-container': '#ECF2ED',
+        'surface-container-high': '#DDE4DF',
+        'on-surface': '#161D1A',
+        'on-surface-variant': '#414845',
+        'outline': '#727974',
+        'outline-variant': '#DDE4DF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#914D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface relative">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../more-admin/MoreAdmin.html" aria-label="Back to Admin More" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Returns Approval</h1>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Credit Note Queue</span>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+        Admin
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-12 flex flex-col gap-gutter-md">
+
+      <!-- Queue Filter Tabs -->
+      <div class="grid grid-cols-3 gap-1 bg-surface-container rounded-md p-1" role="tablist" aria-label="Approval Queue">
+        <button type="button" class="py-2 rounded-sm bg-surface text-primary font-label text-label-md shadow-sm tabular-nums">
+          <span data-design-text-token="label-md">Pending (3)</span>
+        </button>
+        <button type="button" class="py-2 rounded-sm text-on-surface-variant font-label text-label-md tabular-nums">
+          <span data-design-text-token="label-md">Approved</span>
+        </button>
+        <button type="button" class="py-2 rounded-sm text-on-surface-variant font-label text-label-md tabular-nums">
+          <span data-design-text-token="label-md">Rejected</span>
+        </button>
+      </div>
+
+      <!-- Return Cards -->
+      <section class="flex flex-col gap-3">
+        <!-- Return 1 -->
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Annapurna Kirana Mart</h2>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">#RET-304 • Order #HM-8491</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Damaged</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-3 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sunlite Sunflower Oil (15 L)</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">2 Tins • Logged by Karthik</span>
+            </div>
+            <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">₹4,360</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5" id="ret-actions-1">
+            <button type="button" onclick="decide(1, &#39;Rejected&#39;)" class="py-2.5 px-3 rounded-md border border-outline-variant text-error font-label text-label-md hover:bg-error-container">
+              <span data-design-text-token="label-md">Reject</span>
+            </button>
+            <button type="button" onclick="decide(1, &#39;Approved&#39;)" class="py-2.5 px-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+              <span data-design-text-token="label-md">Approve Credit</span>
+            </button>
+          </div>
+          <p id="ret-status-1" hidden class="font-label text-label-md text-primary" data-design-text-token="label-md"></p>
+        </article>
+
+        <!-- Return 2 -->
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sri Lakshmi Supermart</h2>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">#RET-303 • Order #HM-8479</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Near Expiry</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-3 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Unpolished Toor Dal (30 kg)</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">2 Sacks • Logged by Arun</span>
+            </div>
+            <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">₹8,640</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5" id="ret-actions-2">
+            <button type="button" onclick="decide(2, &#39;Rejected&#39;)" class="py-2.5 px-3 rounded-md border border-outline-variant text-error font-label text-label-md hover:bg-error-container">
+              <span data-design-text-token="label-md">Reject</span>
+            </button>
+            <button type="button" onclick="decide(2, &#39;Approved&#39;)" class="py-2.5 px-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+              <span data-design-text-token="label-md">Approve Credit</span>
+            </button>
+          </div>
+          <p id="ret-status-2" hidden class="font-label text-label-md text-primary" data-design-text-token="label-md"></p>
+        </article>
+
+        <!-- Return 3 -->
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Metro Provision Stores</h2>
+              <p class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">#RET-301 • Order #HM-8472</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Wrong Item</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-md p-3 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SparkClean Detergent Case</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 Case • Logged by Karthik</span>
+            </div>
+            <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">₹1,680</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5" id="ret-actions-3">
+            <button type="button" onclick="decide(3, &#39;Rejected&#39;)" class="py-2.5 px-3 rounded-md border border-outline-variant text-error font-label text-label-md hover:bg-error-container">
+              <span data-design-text-token="label-md">Reject</span>
+            </button>
+            <button type="button" onclick="decide(3, &#39;Approved&#39;)" class="py-2.5 px-3 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+              <span data-design-text-token="label-md">Approve Credit</span>
+            </button>
+          </div>
+          <p id="ret-status-3" hidden class="font-label text-label-md text-primary" data-design-text-token="label-md"></p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function decide(id, outcome) {
+      document.getElementById('ret-actions-' + id).setAttribute('hidden', '');
+      const status = document.getElementById('ret-status-' + id);
+      status.textContent = 'Credit Note ' + outcome;
+      status.removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5945bbba4fbaa1fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6E4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F4EB',
+        'on-primary-container': '#002115',
+        'accent': '#F28C28',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7FEF8',
+        'surface-container': '#ECF2ED',
+        'surface-container-high': '#DDE4DF',
+        'on-surface': '#161D1A',
+        'on-surface-variant': '#414845',
+        'outline': '#727974',
+        'outline-variant': '#DDE4DF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#914D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface relative">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../product-catalogue-marketplace/ProductCatalogueMarketplace.html" aria-label="Back to Marketplace" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Product Detail</span>
+          <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">SKU: HM-RIC-025</span>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+        Admin
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-28 flex flex-col gap-section">
+
+      <!-- Large Product Image -->
+      <section class="relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgeJrM-jS4YAuhJrpYyg5j6ZCSJMHSDc9D2d23oAB-FXfvrQCBhi_Yz38regFa1tyOD8ZMamjOQVy9l-Dl8LXPmBcQYdtjEKAU3ZBfQAZUIKRuXFcMzi4ltpw9Ej7Id1j3aqOEcuMi-ri5f9Hrfer0_7xTP3fnFXfEuqkbeyCdVCzky638LnJfWuhAHHILxtHnPrxPbiGDUB_OuTDdZn33HL3_drbB6Dap5OG3GwOy_KrewlJMIe2COwpF" alt="India Gate Basmati Rice Classic 25kg Sack" class="w-full h-64 object-cover" data-stitch-original-src="c507e40842646fac===../../images/prod_basmati_rice.jpg">
+        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+          In Stock
+        </span>
+      </section>
+
+      <!-- Title, B2B Price, GST % & MOQ -->
+      <section class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            India Gate Basmati Rice Classic (25 kg)
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Aged extra-long grain basmati rice packed in moisture-resistant 25 kg woven sacks for supermarkets, kirana stores, and institutional kitchens.
+          </p>
+        </div>
+
+        <!-- Price & Tax Summary Card -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md grid grid-cols-3 gap-3 items-center">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">B2B Price</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹2,450</span>
+          </div>
+          <div class="flex flex-col gap-0.5 border-l border-outline-variant pl-3">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST Rate</span>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">5% GST</span>
+          </div>
+          <div class="flex flex-col gap-0.5 border-l border-outline-variant pl-3">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Min. Order</span>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">2 Sacks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stock Level Bar -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Warehouse Stock</span>
+          <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">64 / 100 sacks (64%)</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Warehouse stock level">
+          <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">North &amp; South Zone Hubs</span>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Reorder at 20 sacks</span>
+        </div>
+      </section>
+
+      <!-- Product Attributes -->
+      <section class="flex flex-col gap-2.5">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+          Specifications
+        </h2>
+
+        <div class="bg-surface border border-outline-variant rounded-lg divide-y divide-outline-variant">
+          <div class="flex items-center justify-between px-gutter-md py-3">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Category</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Staples &amp; Grains</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-md py-3">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pack Unit</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">25 kg Woven Sack</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-md py-3">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">HSN Code</span>
+            <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">10063020</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-md py-3">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Shelf Life</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">18 Months</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin-Only Section: Cost Price, Margin %, Restock -->
+      <section aria-label="Admin Pricing and Restock" class="bg-accent-container border border-accent rounded-lg p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-on-accent-container" aria-hidden="true">admin_panel_settings</span>
+            <h2 class="font-title text-title-md text-on-accent-container" data-design-text-token="title-md">
+              Admin Controls
+            </h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">
+            Admin Only
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-surface rounded-md p-3 border border-outline-variant">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cost Price</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹2,040</span>
+          </div>
+          <div class="flex flex-col gap-0.5 border-l border-outline-variant pl-3">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Gross Margin</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">16.7%</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="handleRestock()" class="w-full inline-flex items-center justify-center gap-2 bg-surface text-primary border border-primary rounded-md px-4 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg">Restock</span>
+        </button>
+
+        <div id="restock-feedback" hidden class="bg-surface text-on-surface rounded-md px-3 py-2 flex items-center gap-2 border border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Restock request (+36 sacks) queued</span>
+        </div>
+      </section>
+
+      <!-- Add to Order Toast -->
+      <div id="order-feedback" hidden class="bg-primary-container text-on-primary-container rounded-lg p-gutter-md flex items-center gap-3">
+        <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">shopping_bag</span>
+        <span id="order-feedback-text" class="font-label text-label-md" data-design-text-token="label-md"></span>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant px-page-margin py-3 shadow-lg flex items-center justify-between gap-3">
+      <!-- MOQ Quantity Stepper -->
+      <div class="flex items-center gap-1.5 bg-surface-container-low border border-outline-variant rounded-md p-1">
+        <button type="button" onclick="stepQty(-1)" aria-label="Decrease quantity" class="w-9 h-9 rounded-sm bg-surface text-on-surface flex items-center justify-center hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+        </button>
+        <span id="detail-qty" class="w-8 text-center font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">2</span>
+        <button type="button" onclick="stepQty(1)" aria-label="Increase quantity" class="w-9 h-9 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary hover:text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <!-- Add to Order CTA -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="addToOrder()" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-3 rounded-md font-label text-label-lg transition-colors duration-state-change hover:opacity-90 active:scale-95">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
+        <span id="add-btn-label" data-design-text-token="label-lg">Add to Order</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    let qty = 2;
+    const minQty = 2;
+    const unitPrice = 2450;
+
+    function stepQty(delta) {
+      const next = qty + delta;
+      if (next < minQty) return;
+      qty = next;
+      document.getElementById('detail-qty').textContent = qty;
+    }
+
+    function addToOrder() {
+      const box = document.getElementById('order-feedback');
+      const txt = document.getElementById('order-feedback-text');
+      txt.textContent = 'Added ' + qty + ' sacks (₹' + (qty * unitPrice).toLocaleString('en-IN') + ') to draft order.';
+      box.removeAttribute('hidden');
+    }
+
+    function handleRestock() {
+      document.getElementById('restock-feedback').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

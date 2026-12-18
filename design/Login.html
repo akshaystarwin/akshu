@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Happy Mart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5945bbba4fbaa1fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6E4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F4EB',
+        'on-primary-container': '#002115',
+        'accent': '#F28C28',
+        'on-accent': '#2F1500',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7FEF8',
+        'surface-container': '#ECF2ED',
+        'surface-container-high': '#DDE4DF',
+        'on-surface': '#161D1A',
+        'on-surface-variant': '#414845',
+        'outline': '#727974',
+        'outline-variant': '#DDE4DF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#914D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-xl bg-surface">
+
+    <!-- Top Brand Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-md pt-gutter-lg">
+      <div class="w-16 h-16 rounded-xl bg-primary flex items-center justify-center shadow-sm">
+        <svg class="w-9 h-9 text-on-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M7 12L18 6L29 12V24L18 30L7 24V12Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M7 12L18 18M18 18L29 12M18 18V30" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <circle cx="27" cy="9" r="4" fill="#F28C28"></circle>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Happy Mart
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          B2B Wholesale Ordering &amp; Inventory
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Sign-In Card -->
+    <main class="flex flex-col gap-gutter-lg my-auto py-gutter-lg">
+      <section class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Staff Sign In
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Select your staff role and sign in with your Happy Mart Google Workspace account.
+          </p>
+        </div>
+
+        <!-- Staff Role Selector -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            Staff Role
+          </span>
+          <div class="grid grid-cols-2 gap-gutter-sm bg-surface border border-outline-variant rounded-md p-gutter-xs" role="radiogroup" aria-label="Staff Role">
+            <button type="button" id="role-service" onclick="selectRole(&#39;service&#39;)" class="flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change" aria-checked="true" role="radio">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-md">Service</span>
+            </button>
+            <button type="button" id="role-admin" onclick="selectRole(&#39;admin&#39;)" class="flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-surface text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-surface-container-low" aria-checked="false" role="radio">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-md">Admin</span>
+            </button>
+          </div>
+          <p id="role-hint" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            Service staff: Create client orders, check live stock, and track dispatches.
+          </p>
+        </div>
+
+        <!-- Sign in with Google Button -->
+        <button data-component-id="button-google-signin" data-component-type="button" data-component-variant="primary" type="button" onclick="handleGoogleSignIn()" class="w-full flex items-center justify-center gap-3 bg-surface border border-outline-variant rounded-md px-5 py-3.5 shadow-sm transition-colors duration-state-change hover:bg-surface-container-low active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.22 7.21 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.02 14.03A7.2 7.2 0 0 1 4.64 12c0-.71.13-1.4.38-2.03V6.83H1.01A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.01 5.17l4.01-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.77c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.78 1.01 6.83l4.01 3.14C6 6.96 8.75 4.77 12 4.77Z"></path>
+          </svg>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            Sign in with Google
+          </span>
+        </button>
+
+        <!-- Sign-in status feedback -->
+        <div id="signin-feedback" hidden class="bg-primary-container text-on-primary-container rounded-md px-4 py-3 flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+          <span id="signin-feedback-text" class="font-label text-label-md" data-design-text-token="label-md">
+            Signing in as Service staff...
+          </span>
+        </div>
+      </section>
+
+      <!-- Workspace Domain Notice -->
+      <div class="flex items-center justify-center gap-gutter-sm text-center px-gutter-md">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">verified_user</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Authorized <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">@happymart.in</span> staff accounts only
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col items-center gap-gutter-xs text-center pt-gutter-md">
+      <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        Wholesale Ops • Bengaluru &amp; South Zone
+      </p>
+      <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        Need access? Contact Admin Desk
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    let currentRole = 'service';
+
+    function selectRole(role) {
+      currentRole = role;
+      const serviceBtn = document.getElementById('role-service');
+      const adminBtn = document.getElementById('role-admin');
+      const hint = document.getElementById('role-hint');
+
+      if (role === 'service') {
+        serviceBtn.className = 'flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        adminBtn.className = 'flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-surface text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-surface-container-low';
+        serviceBtn.setAttribute('aria-checked', 'true');
+        adminBtn.setAttribute('aria-checked', 'false');
+        hint.textContent = 'Service staff: Create client orders, check live stock, and track dispatches.';
+      } else {
+        adminBtn.className = 'flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        serviceBtn.className = 'flex items-center justify-center gap-gutter-xs py-2.5 px-3 rounded-sm bg-surface text-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-surface-container-low';
+        adminBtn.setAttribute('aria-checked', 'true');
+        serviceBtn.setAttribute('aria-checked', 'false');
+        hint.textContent = 'Admin staff: Manage bulk inventory, approve credit orders, and update pricing.';
+      }
+    }
+
+    function handleGoogleSignIn() {
+      const box = document.getElementById('signin-feedback');
+      const text = document.getElementById('signin-feedback-text');
+      const roleLabel = currentRole === 'admin' ? 'Admin' : 'Service';
+      text.textContent = 'Connecting @happymart.in (' + roleLabel + ' role)...';
+      box.removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>
